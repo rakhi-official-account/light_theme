@@ -29,8 +29,9 @@ export default function Chapter10_Final() {
 
   return (
     <div 
+      id="chapter-10"
       className="chapter-container d-flex flex-column justify-content-between position-relative py-5 px-4"
-      style={{ height: '100vh', backgroundColor: '#090B0D' }}
+      style={{ height: '100vh', backgroundColor: 'var(--bg-color)' }}
     >
       {/* Background Video */}
       <video
@@ -39,6 +40,7 @@ export default function Chapter10_Final() {
         loop
         playsInline
         className="fullscreen-video"
+        style={{ opacity: 0.85 }}
       >
         <source
           src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c02cba73d1e37510d32cb04a2d39893d&profile_id=139&oauth2_token_id=57447761"
@@ -46,11 +48,11 @@ export default function Chapter10_Final() {
         />
       </video>
 
-      {/* Dark Cinematic Vignette */}
+      {/* Light Cinematic Vignette */}
       <div 
         className="position-absolute w-100 h-100 top-0 start-0 z-0"
         style={{
-          background: 'linear-gradient(180deg, #161B20 0%, rgba(9, 11, 13, 0.6) 50%, #090B0D 100%)',
+          background: 'linear-gradient(180deg, var(--surface-color) 0%, rgba(252, 251, 248, 0.25) 50%, var(--bg-color) 100%)',
           pointerEvents: 'none'
         }}
       />
@@ -71,89 +73,98 @@ export default function Chapter10_Final() {
         </span>
       </div>
 
-      {/* Middle Section: Thank You message */}
+      {/* Middle Section: Thank You message (wrapped in dark glassmorphism card) */}
       <div className="w-100 text-center my-auto position-relative" style={{ zIndex: 2 }}>
-        <span className="d-block mb-3 text-muted text-uppercase" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.3em' }}>
-          Thank You.
-        </span>
-        <h2 
-          className="text-uppercase m-0" 
-          style={{ 
-            fontSize: 'clamp(2rem, 5vw, 4.5rem)', 
-            fontWeight: 200, 
-            lineHeight: 1.3,
-            letterSpacing: '0.1em'
-          }}
+        <div 
+          className="glass-panel-dark p-4 p-md-5 mx-auto"
+          style={{ maxWidth: '600px', border: '1px solid rgba(199, 154, 59, 0.25)', color: '#FCFBF8', margin: '0 20px' }}
         >
-          We hope to welcome
-          <span className="d-block" style={{ fontStyle: 'italic', fontFamily: 'var(--font-display)', fontWeight: 300, color: 'var(--accent-color)' }}>
-            you soon.
+          <span className="d-block mb-3 text-uppercase" style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', letterSpacing: '0.3em', color: 'rgba(252, 251, 248, 0.6)' }}>
+            Thank You.
           </span>
-        </h2>
-
-        {/* Return to top arrow */}
-        <div className="mt-5">
-          <button 
-            onClick={handleScrollTop}
-            className="btn-escape clickable"
-            style={{ borderRadius: '50%', width: '56px', height: '56px', padding: 0 }}
-            title="Return to the Beginning"
+          <h2 
+            className="text-uppercase m-0" 
+            style={{ 
+              fontSize: 'clamp(1.8rem, 4vw, 3rem)', 
+              fontWeight: 200, 
+              lineHeight: 1.3,
+              letterSpacing: '0.1em',
+              color: '#FCFBF8'
+            }}
           >
-            <ArrowUp size={18} />
-          </button>
+            We hope to welcome
+            <span className="d-block" style={{ fontStyle: 'italic', fontFamily: 'var(--font-display)', fontWeight: 300, color: 'var(--accent-color)' }}>
+              you soon.
+            </span>
+          </h2>
+
+          {/* Return to top arrow */}
+          <div className="mt-4">
+            <button 
+              onClick={handleScrollTop}
+              className="btn-escape clickable"
+              style={{ borderRadius: '50%', width: '56px', height: '56px', padding: 0 }}
+              title="Return to the Beginning"
+            >
+              <ArrowUp size={18} />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Section: Luxury Contact Grid */}
+      {/* Bottom Section: Luxury Contact Grid (wrapped in floating dark glassmorphism bar) */}
       <div className="container position-relative pb-3" style={{ zIndex: 2 }}>
-        <div className="row g-4 justify-content-between align-items-center border-top pt-4" style={{ borderColor: 'rgba(255,255,255,0.08) !important' }}>
+        <div 
+          className="glass-panel-dark p-4 row g-4 justify-content-between align-items-center" 
+          style={{ border: '1px solid rgba(199, 154, 59, 0.2)', margin: '0', padding: '24px 30px' }}
+        >
           
           {/* Coordinates/Location */}
           <div className="col-md-3 text-start">
-            <div className="d-flex align-items-center gap-2 mb-2 text-muted">
-              <Compass size={14} />
-              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}>Coordinates</span>
+            <div className="d-flex align-items-center gap-2 mb-2 text-muted" style={{ color: 'rgba(252, 251, 248, 0.5) !important' }}>
+              <Compass size={14} style={{ color: 'rgba(252, 251, 248, 0.5)' }} />
+              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'rgba(252, 251, 248, 0.5)' }}>Coordinates</span>
             </div>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-color)' }}>13.0827° N, 80.2707° E</span>
-            <span className="d-block text-muted" style={{ fontSize: '0.75rem' }}>Sanctuary Valley Ridge, IN</span>
+            <span style={{ fontSize: '0.85rem', color: '#FCFBF8', fontWeight: 500 }}>13.0827° N, 80.2707° E</span>
+            <span className="d-block" style={{ fontSize: '0.75rem', color: 'rgba(252, 251, 248, 0.6)' }}>Sanctuary Valley Ridge, IN</span>
           </div>
 
           {/* Direct Relations */}
           <div className="col-md-3 text-start">
-            <div className="d-flex align-items-center gap-2 mb-2 text-muted">
-              <Phone size={14} />
-              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}>Relations</span>
+            <div className="d-flex align-items-center gap-2 mb-2 text-muted" style={{ color: 'rgba(252, 251, 248, 0.5) !important' }}>
+              <Phone size={14} style={{ color: 'rgba(252, 251, 248, 0.5)' }} />
+              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'rgba(252, 251, 248, 0.5)' }}>Relations</span>
             </div>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-color)', display: 'block' }}>+1 (800) 555-0190</span>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-color)' }} className="d-flex align-items-center gap-2">
+            <span style={{ fontSize: '0.85rem', color: '#FCFBF8', display: 'block', fontWeight: 500 }}>+1 (800) 555-0190</span>
+            <span style={{ fontSize: '0.85rem', color: 'var(--accent-color)' }} className="d-flex align-items-center gap-2">
               <Mail size={12} /> info@aethelgard.com
             </span>
           </div>
 
           {/* Socials */}
           <div className="col-md-3 text-start">
-            <div className="d-flex align-items-center gap-2 mb-2 text-muted">
-              <Instagram size={14} />
-              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}>Journal</span>
+            <div className="d-flex align-items-center gap-2 mb-2 text-muted" style={{ color: 'rgba(252, 251, 248, 0.5) !important' }}>
+              <Instagram size={14} style={{ color: 'rgba(252, 251, 248, 0.5)' }} />
+              <span className="text-uppercase" style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'rgba(252, 251, 248, 0.5)' }}>Journal</span>
             </div>
             <a 
               href="https://instagram.com" 
               target="_blank" 
               rel="noreferrer"
-              className="clickable"
-              style={{ fontSize: '0.85rem', color: 'var(--text-color)' }}
+              className="clickable text-decoration-none"
+              style={{ fontSize: '0.85rem', color: '#FCFBF8', fontWeight: 500 }}
             >
               @aethelgard.retreat
             </a>
-            <span className="d-block text-muted" style={{ fontSize: '0.75rem' }}>Visual Stillness Ledger</span>
+            <span className="d-block" style={{ fontSize: '0.75rem', color: 'rgba(252, 251, 248, 0.6)' }}>Visual Stillness Ledger</span>
           </div>
 
           {/* Legal / Copyright */}
           <div className="col-md-3 text-md-end text-start">
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }} className="d-block">
+            <span style={{ fontSize: '0.7rem', color: 'rgba(252, 251, 248, 0.7)' }} className="d-block">
               © {new Date().getFullYear()} AETHELGARD.
             </span>
-            <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.15)' }} className="d-block text-uppercase letter-spacing-1">
+            <span style={{ fontSize: '0.6rem', color: 'rgba(199, 154, 59, 0.6)' }} className="d-block text-uppercase letter-spacing-1 mt-1">
               Perfect Silence Reserved.
             </span>
           </div>

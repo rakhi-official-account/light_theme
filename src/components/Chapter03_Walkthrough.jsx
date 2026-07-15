@@ -99,7 +99,7 @@ export default function Chapter03_Walkthrough() {
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            backgroundColor: '#0C0F12',
+            backgroundColor: 'var(--bg-color)',
             flexShrink: 0,
           }}
         >
@@ -130,7 +130,7 @@ export default function Chapter03_Walkthrough() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: idx % 2 === 0 ? '#0E1217' : '#0C0F12',
+              backgroundColor: idx % 2 === 0 ? 'var(--surface-color)' : 'var(--bg-color)',
               flexShrink: 0,
               padding: '0 5vw',
             }}
@@ -142,8 +142,8 @@ export default function Chapter03_Walkthrough() {
                 flex: '0 0 50%',
                 height: 'clamp(280px, 50vh, 480px)',
                 overflow: 'hidden',
-                boxShadow: '0 25px 50px rgba(0,0,0,0.6)',
-                border: '1px solid rgba(255,255,255,0.04)',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.06)',
+                border: '1px solid var(--border-color)',
               }}>
                 <img 
                   src={loc.image} 

@@ -70,7 +70,7 @@ export default function Chapter08_Destination() {
     <div 
       id="chapter-08" 
       className="chapter-container d-flex flex-column align-items-center justify-content-center py-5 px-4"
-      style={{ backgroundColor: '#0C0F12', minHeight: '110vh' }}
+      style={{ backgroundColor: 'var(--bg-color)', minHeight: '110vh' }}
     >
       <div className="container">
         
@@ -98,16 +98,16 @@ export default function Chapter08_Destination() {
               >
                 {/* Background topographic lines grid */}
                 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.015)" strokeWidth="1"/>
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(44,44,44,0.05)" strokeWidth="1"/>
                 </pattern>
                 <rect width="100%" height="100%" fill="url(#grid)" />
 
                 {/* Concentric topographic visual rings */}
-                <circle cx={centerX} cy={centerY} r="180" fill="none" stroke="rgba(184,138,68,0.04)" strokeWidth="1" strokeDasharray="5,5" />
-                <circle cx={centerX} cy={centerY} r="100" fill="none" stroke="rgba(184,138,68,0.06)" strokeWidth="1" strokeDasharray="3,3" />
+                <circle cx={centerX} cy={centerY} r="180" fill="none" stroke="rgba(199,154,59,0.12)" strokeWidth="1" strokeDasharray="5,5" />
+                <circle cx={centerX} cy={centerY} r="100" fill="none" stroke="rgba(199,154,59,0.18)" strokeWidth="1" strokeDasharray="3,3" />
 
                 {/* Compass visual accent */}
-                <g transform="translate(70, 70)" opacity="0.15">
+                <g transform="translate(70, 70)" opacity="0.25">
                   <circle cx="0" cy="0" r="30" fill="none" stroke="var(--text-color)" strokeWidth="1"/>
                   <line x1="-35" y1="0" x2="35" y2="0" stroke="var(--text-color)" strokeWidth="0.5"/>
                   <line x1="0" y1="-35" x2="0" y2="35" stroke="var(--text-color)" strokeWidth="0.5"/>
@@ -200,8 +200,7 @@ export default function Chapter08_Destination() {
                 </div>
               </div>
 
-              {/* Landmark Selection List for clicking */}
-              <div className="border-top pt-4" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+              <div className="border-top pt-4" style={{ borderColor: 'var(--border-color)' }}>
                 <span className="d-block text-muted text-uppercase mb-3" style={{ fontSize: '0.65rem', letterSpacing: '0.15em' }}>
                   Select Landmark Coordinates
                 </span>
@@ -213,8 +212,8 @@ export default function Chapter08_Destination() {
                       className="clickable"
                       style={{
                         background: selectedDest.id === d.id ? 'var(--accent-color)' : 'transparent',
-                        color: selectedDest.id === d.id ? 'var(--bg-color)' : 'var(--text-color)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        color: selectedDest.id === d.id ? '#FFFFFF' : 'var(--text-color)',
+                        border: selectedDest.id === d.id ? '1px solid var(--accent-color)' : '1px solid var(--border-color)',
                         padding: '6px 12px',
                         fontSize: '0.7rem',
                         letterSpacing: '0.1em',

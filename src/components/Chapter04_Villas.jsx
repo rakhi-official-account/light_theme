@@ -69,7 +69,7 @@ export default function Chapter04_Villas() {
       id="chapter-04" 
       className="chapter-container drag-zone" 
       data-cursor-text="SCROLL"
-      style={{ height: '100vh', backgroundColor: '#0C0F12', overflow: 'hidden' }}
+      style={{ height: '100vh', backgroundColor: 'var(--bg-color)', overflow: 'hidden' }}
     >
       {/* Background Crossfading Images */}
       <div className="position-absolute w-100 h-100 top-0 start-0 z-0">
@@ -81,17 +81,17 @@ export default function Chapter04_Villas() {
               backgroundImage: `url(${villa.image})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              opacity: activeIndex === idx ? 0.65 : 0,
+              opacity: activeIndex === idx ? 0.85 : 0,
               transform: activeIndex === idx ? 'scale(1.02)' : 'scale(1.0)',
               transition: 'opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 4s cubic-bezier(0.25, 1, 0.5, 1)'
             }}
           />
         ))}
-        {/* Dark Editorial Double-Sided Overlay for absolute readability */}
+        {/* Soft Editorial Double-Sided Overlay for absolute readability */}
         <div 
           className="position-absolute w-100 h-100 top-0 start-0"
           style={{
-            background: 'linear-gradient(90deg, rgba(12, 15, 18, 0.95) 0%, rgba(12, 15, 18, 0.5) 50%, rgba(12, 15, 18, 0.9) 100%)',
+            background: 'linear-gradient(90deg, rgba(252, 251, 248, 0.3) 0%, rgba(252, 251, 248, 0.15) 50%, rgba(252, 251, 248, 0.3) 100%)',
             zIndex: 1
           }}
         />
@@ -107,65 +107,70 @@ export default function Chapter04_Villas() {
             
             {/* Left Side: Title & Info */}
             <div className="col-lg-6 text-start" style={{ pointerEvents: 'auto' }}>
-              <span className="chapter-number mb-2">Chapter 04 / Sanctuary Choice</span>
-              <div className="d-flex align-items-baseline gap-4 mb-2">
+              <div 
+                className="glass-panel-light p-4 p-md-5"
+                style={{ border: '1px solid var(--border-color)' }}
+              >
+                <span className="chapter-number mb-2">Chapter 04 / Sanctuary Choice</span>
+                <div className="d-flex align-items-baseline gap-4 mb-2">
+                  <span 
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '3rem',
+                      color: 'var(--accent-color)',
+                      opacity: 0.6
+                    }}
+                  >
+                    {VILLAS[activeIndex].id}
+                  </span>
+                  <h2 className="display-3 text-uppercase m-0" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 300, letterSpacing: '0.05em' }}>
+                    {VILLAS[activeIndex].name}
+                  </h2>
+                </div>
                 <span 
+                  className="d-block mb-4" 
                   style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '3rem',
-                    color: 'var(--accent-color)',
-                    opacity: 0.6
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.8rem',
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: 'var(--accent-color)'
                   }}
                 >
-                  {VILLAS[activeIndex].id}
+                  {VILLAS[activeIndex].style}
                 </span>
-                <h2 className="display-3 text-uppercase m-0" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>
-                  {VILLAS[activeIndex].name}
-                </h2>
-              </div>
-              <span 
-                className="d-block mb-4" 
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '0.8rem',
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-secondary)'
-                }}
-              >
-                {VILLAS[activeIndex].style}
-              </span>
-              
-              <p className="chapter-desc mb-5" style={{ fontSize: '1.05rem', lineHeight: '1.8' }}>
-                {VILLAS[activeIndex].details}
-              </p>
+                
+                <p className="chapter-desc mb-4" style={{ fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-color)' }}>
+                  {VILLAS[activeIndex].details}
+                </p>
 
-              {/* Specifications Grid */}
-              <div className="row g-4 mb-5 border-top border-bottom py-4" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
-                <div className="col-4">
-                  <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}>Surface Area</span>
-                  <span style={{ fontSize: '0.9rem', color: 'var(--text-color)' }}>{VILLAS[activeIndex].size}</span>
+                {/* Specifications Grid */}
+                <div className="row g-3 mb-4 border-top border-bottom py-3" style={{ borderColor: 'var(--border-color)' }}>
+                  <div className="col-4">
+                    <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.6rem', letterSpacing: '0.1em' }}>Surface Area</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-color)', fontWeight: 500 }}>{VILLAS[activeIndex].size}</span>
+                  </div>
+                  <div className="col-4">
+                    <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.6rem', letterSpacing: '0.1em' }}>Capacity</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-color)', fontWeight: 500 }}>{VILLAS[activeIndex].capacity}</span>
+                  </div>
+                  <div className="col-4">
+                    <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.6rem', letterSpacing: '0.1em' }}>View Perspective</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-color)', fontWeight: 500 }}>{VILLAS[activeIndex].view}</span>
+                  </div>
                 </div>
-                <div className="col-4">
-                  <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}>Capacity</span>
-                  <span style={{ fontSize: '0.9rem', color: 'var(--text-color)' }}>{VILLAS[activeIndex].capacity}</span>
-                </div>
-                <div className="col-4">
-                  <span className="d-block text-muted text-uppercase mb-1" style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}>View Perspective</span>
-                  <span style={{ fontSize: '0.9rem', color: 'var(--text-color)' }}>{VILLAS[activeIndex].view}</span>
-                </div>
-              </div>
 
-              <a 
-                href="#booking"
-                className="btn-escape clickable"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('chapter-09')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Select Pavilion
-              </a>
+                <a 
+                  href="#booking"
+                  className="btn-escape clickable"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('chapter-09')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  Select Pavilion
+                </a>
+              </div>
             </div>
 
           </div>
@@ -173,8 +178,8 @@ export default function Chapter04_Villas() {
 
         {/* Right Side: Floating active indicator list */}
         <div 
-          className="position-absolute end-0 top-50 translate-middle-y p-5 d-none d-lg-flex flex-column gap-3 align-items-center z-2"
-          style={{ pointerEvents: 'auto' }}
+          className="position-absolute end-0 top-50 translate-middle-y m-4 m-md-5 p-4 d-none d-lg-flex flex-column gap-3 align-items-center z-2 glass-panel-light"
+          style={{ pointerEvents: 'auto', border: '1px solid var(--border-color)', minWidth: '180px' }}
         >
           {VILLAS.map((v, i) => (
             <div 
@@ -187,9 +192,9 @@ export default function Chapter04_Villas() {
                   window.scrollTo({ top: scrollPos, behavior: 'smooth' });
                 }
               }}
-              style={{ opacity: activeIndex === i ? 1 : 0.3, transition: 'var(--transition-fast)' }}
+              style={{ opacity: activeIndex === i ? 1 : 0.55, transition: 'var(--transition-fast)' }}
             >
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', letterSpacing: '0.1em' }}>{v.name}</span>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: activeIndex === i ? 'var(--accent-color)' : 'var(--text-color)' }}>{v.name}</span>
               <div 
                 style={{ 
                   width: activeIndex === i ? '24px' : '8px', 

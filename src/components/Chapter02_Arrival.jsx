@@ -43,6 +43,7 @@ export default function Chapter02_Arrival() {
 
   return (
     <div 
+      id="chapter-02"
       ref={containerRef} 
       className="chapter-container d-flex flex-column align-items-center justify-content-center py-5 px-4"
       style={{ minHeight: '120vh', overflow: 'hidden' }}
@@ -83,7 +84,7 @@ export default function Chapter02_Arrival() {
               <div 
                 className="position-absolute w-100 h-100 top-0 start-0"
                 style={{
-                  background: 'linear-gradient(180deg, rgba(12, 15, 18, 0.2) 0%, rgba(12, 15, 18, 0.7) 100%)',
+                  background: 'linear-gradient(180deg, rgba(252, 251, 248, 0.15) 0%, rgba(252, 251, 248, 0.45) 100%)',
                   pointerEvents: 'none'
                 }}
               />
@@ -92,13 +93,13 @@ export default function Chapter02_Arrival() {
             {/* Floating Editorial Quote */}
             <div 
               ref={quoteRef}
-              className="position-absolute glass-panel p-4 p-md-5 text-start"
+              className="position-absolute glass-panel-light p-4 p-md-5 text-start"
               style={{
                 bottom: '10%',
                 right: '5%',
                 maxWidth: '420px',
                 zIndex: 5,
-                boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+                border: '1px solid var(--border-color)'
               }}
             >
               <p 

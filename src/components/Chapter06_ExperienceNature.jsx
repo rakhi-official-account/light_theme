@@ -48,9 +48,10 @@ export default function Chapter06_ExperienceNature() {
 
   return (
     <div 
+      id="chapter-06"
       ref={containerRef} 
       className="chapter-container d-flex align-items-center justify-content-center position-relative"
-      style={{ height: '100vh', backgroundColor: '#090B0D', overflow: 'hidden' }}
+      style={{ height: '100vh', backgroundColor: 'var(--bg-color)', overflow: 'hidden' }}
     >
       {/* Parallax Background */}
       <div 
@@ -61,66 +62,70 @@ export default function Chapter06_ExperienceNature() {
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           height: '130%',
-          top: '-15%'
+          top: '-15%',
+          opacity: 0.85
         }}
       />
-      {/* Dark organic gradient vignette */}
+      {/* Light organic gradient vignette */}
       <div 
         className="position-absolute w-100 h-100 top-0 start-0"
         style={{
-          background: 'linear-gradient(180deg, #090B0D 0%, rgba(9, 11, 13, 0.4) 50%, #090B0D 100%)',
+          background: 'linear-gradient(180deg, var(--bg-color) 0%, rgba(252, 251, 248, 0.25) 50%, var(--bg-color) 100%)',
           zIndex: 1
         }}
       />
 
       <div className="container position-relative text-center px-4" style={{ zIndex: 2 }}>
-        <span className="chapter-number">Chapter 06 / The Elements</span>
-        
-        <div ref={titleRef} className="my-5">
-          <h2 
-            className="text-uppercase m-0" 
-            style={{ 
-              fontSize: 'clamp(3rem, 10vw, 7.5rem)', 
-              fontWeight: 200, 
-              lineHeight: 1.1,
-              letterSpacing: '0.1em'
-            }}
-          >
-            Experience
-            <span className="d-block" style={{ fontStyle: 'italic', fontFamily: 'var(--font-display)', fontWeight: 300, color: 'var(--accent-color)' }}>
-              Stillness.
-            </span>
-          </h2>
-        </div>
-
-        {/* Sensory Sound Activator */}
-        <div className="d-flex flex-column align-items-center mt-5">
-          <p className="chapter-desc text-center mb-4" style={{ maxWidth: '500px' }}>
-            Shut your eyes. Listen to the mountain wind and forest canopy breathing around you.
-          </p>
+        <div 
+          className="glass-panel-light p-4 p-md-5 mx-auto"
+          style={{ maxWidth: '680px', border: '1px solid var(--border-color)' }}
+        >
+          <span className="chapter-number mb-2 d-block">Chapter 06 / The Elements</span>
           
-          <button
-            onClick={toggleMute}
-            className="btn-escape clickable d-flex align-items-center gap-3"
-            style={{
-              padding: '1rem 2.2rem',
-              borderColor: isPlaying ? 'var(--accent-color)' : 'rgba(255,255,255,0.2)'
-            }}
-          >
-            {isPlaying ? (
-              <>
-                <VolumeX size={16} className="text-muted" />
-                <span>Mute Forest Stream</span>
-              </>
-            ) : (
-              <>
-                <Volume2 size={16} style={{ color: 'var(--accent-color)' }} />
-                <span>Hear the Sanctuary</span>
-              </>
-            )}
-          </button>
-        </div>
+          <div ref={titleRef} className="my-4">
+            <h2 
+              className="text-uppercase m-0" 
+              style={{ 
+                fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', 
+                fontWeight: 200, 
+                lineHeight: 1.1,
+                letterSpacing: '0.1em'
+              }}
+            >
+              Experience
+              <span className="d-block" style={{ fontStyle: 'italic', fontFamily: 'var(--font-display)', fontWeight: 300, color: 'var(--accent-color)' }}>
+                Stillness.
+              </span>
+            </h2>
+          </div>
 
+          {/* Sensory Sound Activator */}
+          <div className="d-flex flex-column align-items-center mt-4">
+            <p className="chapter-desc text-center mb-4" style={{ maxWidth: '500px', color: 'var(--text-color)', fontSize: '1rem' }}>
+              Shut your eyes. Listen to the mountain wind and forest canopy breathing around you.
+            </p>
+            
+            <button
+              onClick={toggleMute}
+              className={isPlaying ? "btn-escape-secondary clickable d-flex align-items-center gap-3" : "btn-escape clickable d-flex align-items-center gap-3"}
+              style={{
+                padding: '1rem 2.2rem'
+              }}
+            >
+              {isPlaying ? (
+                <>
+                  <VolumeX size={16} className="text-muted" />
+                  <span>Mute Forest Stream</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 size={16} style={{ color: '#FFFFFF' }} />
+                  <span>Hear the Sanctuary</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

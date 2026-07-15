@@ -79,7 +79,7 @@ export default function Chapter09_Booking() {
     <div 
       id="chapter-09" 
       className="chapter-container d-flex align-items-center justify-content-center py-5 px-4"
-      style={{ backgroundColor: '#161B20', minHeight: '110vh' }}
+      style={{ backgroundColor: 'var(--surface-color)', minHeight: '110vh' }}
     >
       <div className="container">
         
@@ -136,7 +136,7 @@ export default function Chapter09_Booking() {
                       onClick={() => setSelectedPkg(pkg)}
                       className={`glass-panel p-4 clickable d-flex justify-content-between align-items-center ${selectedPkg.id === pkg.id ? 'border-accent' : ''}`}
                       style={{
-                        borderColor: selectedPkg.id === pkg.id ? 'var(--accent-color)' : 'rgba(255, 255, 255, 0.05)',
+                        borderColor: selectedPkg.id === pkg.id ? 'var(--accent-color)' : 'var(--border-color)',
                         transition: 'var(--transition-fast)'
                       }}
                     >
@@ -179,7 +179,7 @@ export default function Chapter09_Booking() {
 
                 <div className="glass-panel p-4">
                   {/* Calendar Header weekdays */}
-                  <div className="luxury-calendar-grid border-bottom pb-2 mb-3" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+                  <div className="luxury-calendar-grid border-bottom pb-2 mb-3" style={{ borderColor: 'var(--border-color)' }}>
                     <div className="calendar-header-day">Mon</div>
                     <div className="calendar-header-day">Tue</div>
                     <div className="calendar-header-day">Wed</div>
@@ -199,7 +199,7 @@ export default function Chapter09_Booking() {
 
             {/* Right side: Contact submission form */}
             <div className="col-lg-5 text-start">
-              <form onSubmit={handleInquirySubmit} className="glass-panel p-4 p-md-5 h-100 d-flex flex-column justify-content-between" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+              <form onSubmit={handleInquirySubmit} className="glass-panel p-4 p-md-5 h-100 d-flex flex-column justify-content-between" style={{ borderColor: 'var(--border-color)' }}>
                 <div>
                   <h3 className="h4 text-uppercase mb-4" style={{ fontWeight: 300, letterSpacing: '0.1em' }}>
                     Request Details
@@ -213,8 +213,8 @@ export default function Chapter09_Booking() {
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-100 bg-transparent text-white border-0 border-bottom p-2 clickable"
-                        style={{ borderBottom: '1px solid rgba(255,255,255,0.1) !important', fontSize: '0.9rem', outline: 'none' }}
+                        className="w-100 bg-transparent text-dark border-0 border-bottom p-2 clickable"
+                        style={{ borderBottom: '1px solid var(--border-color) !important', fontSize: '0.9rem', outline: 'none' }}
                         placeholder="e.g. Gabriel Oak"
                       />
                     </div>
@@ -228,8 +228,8 @@ export default function Chapter09_Booking() {
                         required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-100 bg-transparent text-white border-0 border-bottom p-2 clickable"
-                        style={{ borderBottom: '1px solid rgba(255,255,255,0.1) !important', fontSize: '0.9rem', outline: 'none' }}
+                        className="w-100 bg-transparent text-dark border-0 border-bottom p-2 clickable"
+                        style={{ borderBottom: '1px solid var(--border-color) !important', fontSize: '0.9rem', outline: 'none' }}
                         placeholder="e.g. gabriel@oakwood.com"
                       />
                     </div>
@@ -240,12 +240,12 @@ export default function Chapter09_Booking() {
                     <select
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
-                      className="w-100 bg-transparent text-white border-0 border-bottom p-2 clickable"
-                      style={{ borderBottom: '1px solid rgba(255,255,255,0.1) !important', fontSize: '0.9rem', outline: 'none', appearance: 'none' }}
+                      className="w-100 bg-transparent text-dark border-0 border-bottom p-2 clickable"
+                      style={{ borderBottom: '1px solid var(--border-color) !important', fontSize: '0.9rem', outline: 'none', appearance: 'none' }}
                     >
-                      <option value="1" style={{ background: '#161B20' }}>1 Escapee</option>
-                      <option value="2" style={{ background: '#161B20' }}>2 Escapees (Standard)</option>
-                      <option value="3" style={{ background: '#161B20' }}>3 Escapees (Private Suite)</option>
+                      <option value="1" style={{ background: '#FFFFFF', color: 'var(--text-color)' }}>1 Escapee</option>
+                      <option value="2" style={{ background: '#FFFFFF', color: 'var(--text-color)' }}>2 Escapees (Standard)</option>
+                      <option value="3" style={{ background: '#FFFFFF', color: 'var(--text-color)' }}>3 Escapees (Private Suite)</option>
                     </select>
                   </div>
 
@@ -255,8 +255,8 @@ export default function Chapter09_Booking() {
                       rows="3"
                       value={form.note}
                       onChange={(e) => setForm({ ...form, note: e.target.value })}
-                      className="w-100 bg-transparent text-white border-0 border-bottom p-2 clickable"
-                      style={{ borderBottom: '1px solid rgba(255,255,255,0.1) !important', fontSize: '0.9rem', outline: 'none', resize: 'none' }}
+                      className="w-100 bg-transparent text-dark border-0 border-bottom p-2 clickable"
+                      style={{ borderBottom: '1px solid var(--border-color) !important', fontSize: '0.9rem', outline: 'none', resize: 'none' }}
                       placeholder="Specify sensory requests, dietary coordinates, or transfer timings..."
                     />
                   </div>

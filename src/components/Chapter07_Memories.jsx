@@ -110,7 +110,7 @@ export default function Chapter07_Memories() {
     <div 
       id="chapter-07" 
       className="chapter-container d-flex flex-column align-items-center justify-content-center py-5 px-4"
-      style={{ backgroundColor: '#161B20' }}
+      style={{ backgroundColor: 'var(--surface-color)' }}
     >
       <div className="container text-center">
         <span className="chapter-number">Chapter 07 / Whispers of Guests</span>
@@ -138,8 +138,8 @@ export default function Chapter07_Memories() {
         <div className="mt-4">
           <button 
             onClick={handleSwipe}
-            className="btn-escape clickable"
-            style={{ padding: '0.6rem 2rem', fontSize: '0.7rem', border: '1px solid rgba(255,255,255,0.1)' }}
+            className="btn-escape-secondary clickable"
+            style={{ padding: '0.6rem 2rem', fontSize: '0.7rem' }}
           >
             Cycle Next Memory
           </button>

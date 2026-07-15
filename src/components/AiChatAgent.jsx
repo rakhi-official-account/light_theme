@@ -85,15 +85,15 @@ export default function AiChatAgent() {
           bottom: '40px',
           right: '40px',
           zIndex: 10000,
-          background: 'rgba(22, 27, 32, 0.85)',
+          background: 'var(--glass-bg)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(184, 138, 68, 0.4)',
+          border: '1px solid var(--accent-color)',
           borderRadius: '50px',
           padding: '12px 24px',
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
           transition: 'all 0.3s ease'
         }}
       >
@@ -142,20 +142,20 @@ export default function AiChatAgent() {
               width: '100%',
               maxWidth: '420px',
               height: '100vh',
-              background: 'rgba(12, 15, 18, 0.95)',
+              background: 'rgba(255, 255, 255, 0.95)',
               backdropFilter: 'blur(20px)',
-              borderLeft: '1px solid rgba(255, 255, 255, 0.05)',
+              borderLeft: '1px solid var(--border-color)',
               zIndex: 10001,
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '-20px 0 50px rgba(0,0,0,0.8)'
+              boxShadow: '-10px 0 40px rgba(44,44,44,0.06)'
             }}
           >
             {/* Header */}
             <div 
               style={{
                 padding: '30px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                borderBottom: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'between'
@@ -205,11 +205,11 @@ export default function AiChatAgent() {
                 >
                   <div
                     style={{
-                      background: msg.sender === 'user' ? 'var(--accent-color)' : 'rgba(255, 255, 255, 0.03)',
-                      border: msg.sender === 'user' ? 'none' : '1px solid rgba(255,255,255,0.05)',
+                      background: msg.sender === 'user' ? 'var(--accent-color)' : 'var(--surface-color)',
+                      border: msg.sender === 'user' ? 'none' : '1px solid var(--border-color)',
                       borderRadius: msg.sender === 'user' ? '12px 12px 0 12px' : '12px 12px 12px 0',
                       padding: '14px 18px',
-                      color: msg.sender === 'user' ? '#0C0F12' : 'var(--text-color)',
+                      color: msg.sender === 'user' ? '#FFFFFF' : 'var(--text-color)',
                       fontSize: '0.85rem',
                       lineHeight: '1.6',
                       fontFamily: 'var(--font-body)'
@@ -245,8 +245,8 @@ export default function AiChatAgent() {
                     key={idx}
                     onClick={() => handleSendMessage(sug.text)}
                     style={{
-                      background: 'rgba(255,255,255,0.02)',
-                      border: '1px solid rgba(255,255,255,0.06)',
+                      background: 'rgba(0,0,0,0.02)',
+                      border: '1px solid var(--border-color)',
                       borderRadius: '20px',
                       padding: '6px 14px',
                       color: 'var(--text-secondary)',
@@ -263,7 +263,7 @@ export default function AiChatAgent() {
                       e.currentTarget.style.color = 'var(--text-color)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                      e.currentTarget.style.borderColor = 'var(--border-color)';
                       e.currentTarget.style.color = 'var(--text-secondary)';
                     }}
                   >
@@ -282,7 +282,7 @@ export default function AiChatAgent() {
               }}
               style={{
                 padding: '20px 30px 40px 30px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                borderTop: '1px solid var(--border-color)',
                 display: 'flex',
                 gap: '10px'
               }}
@@ -294,8 +294,8 @@ export default function AiChatAgent() {
                 placeholder="Ask about details, reservations, guides..."
                 style={{
                   flex: 1,
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'rgba(0, 0, 0, 0.02)',
+                  border: '1px solid var(--border-color)',
                   borderRadius: '25px',
                   padding: '12px 20px',
                   color: 'var(--text-color)',
@@ -316,7 +316,7 @@ export default function AiChatAgent() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#0C0F12'
+                  color: '#FFFFFF'
                 }}
               >
                 <Send size={16} />

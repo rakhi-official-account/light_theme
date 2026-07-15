@@ -43,12 +43,17 @@ export default function Chapter05_DayTimeline() {
     });
   }, { scope: containerRef });
 
+  const isDarkStep = activeIndex >= 7;
+  const glassClass = isDarkStep ? "glass-panel-dark" : "glass-panel-light";
+  const headingColor = isDarkStep ? "#FCFBF8" : "var(--text-color)";
+  const descColor = isDarkStep ? "rgba(252, 251, 248, 0.85)" : "var(--text-secondary)";
+
   return (
     <div 
       ref={containerRef} 
       id="chapter-05"
       className="chapter-container"
-      style={{ height: '100vh', backgroundColor: '#090B0D', overflow: 'hidden' }}
+      style={{ height: '100vh', backgroundColor: 'var(--bg-color)', overflow: 'hidden' }}
     >
       {/* Background Crossfading Images */}
       <div className="position-absolute w-100 h-100 top-0 start-0 z-0">
@@ -60,7 +65,7 @@ export default function Chapter05_DayTimeline() {
               backgroundImage: `url(${step.img})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              opacity: activeIndex === idx ? 0.65 : 0,
+              opacity: activeIndex === idx ? 0.85 : 0,
               transform: activeIndex === idx ? 'scale(1.02)' : 'scale(1.0)',
               transition: 'opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 4s cubic-bezier(0.25, 1, 0.5, 1)'
             }}
@@ -70,7 +75,7 @@ export default function Chapter05_DayTimeline() {
         <div 
           className="position-absolute w-100 h-100 top-0 start-0"
           style={{
-            background: 'linear-gradient(90deg, rgba(9, 11, 13, 0.95) 0%, rgba(9, 11, 13, 0.5) 50%, rgba(9, 11, 13, 0.9) 100%)',
+            background: 'linear-gradient(90deg, rgba(252, 251, 248, 0.3) 0%, rgba(252, 251, 248, 0.15) 50%, rgba(252, 251, 248, 0.3) 100%)',
             pointerEvents: 'none',
             zIndex: 1
           }}
@@ -87,80 +92,88 @@ export default function Chapter05_DayTimeline() {
             
             {/* Left Side: Editorial Typography & Content */}
             <div className="col-lg-6 text-start" style={{ pointerEvents: 'auto' }}>
-              <span className="chapter-number">Chapter 05 / A Day Here</span>
-              <div className="d-flex align-items-baseline gap-4 mb-3">
-                <span 
-                  className="font-display" 
+              <div 
+                className={`${glassClass} p-4 p-md-5`}
+                style={{ border: isDarkStep ? '1px solid rgba(199, 154, 59, 0.2)' : '1px solid var(--border-color)', transition: 'all 0.6s ease' }}
+              >
+                <span className="chapter-number mb-2" style={{ color: isDarkStep ? 'rgba(252, 251, 248, 0.5)' : 'var(--text-secondary)' }}>Chapter 05 / A Day Here</span>
+                <div className="d-flex align-items-baseline gap-4 mb-3">
+                  <span 
+                    className="font-display" 
+                    style={{ 
+                      fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', 
+                      fontWeight: 200, 
+                      color: 'var(--accent-color)'
+                    }}
+                  >
+                    {TIMELINE_STEPS[activeIndex].time}
+                  </span>
+                  <h2 className="display-4 text-uppercase m-0" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 300, letterSpacing: '0.05em', color: headingColor, transition: 'color 0.6s ease' }}>
+                    {TIMELINE_STEPS[activeIndex].label}
+                  </h2>
+                </div>
+                
+                <p 
+                  className="chapter-desc mb-0"
                   style={{ 
-                    fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', 
-                    fontWeight: 200, 
-                    color: 'var(--accent-color)'
+                    fontSize: '1.05rem', 
+                    lineHeight: '1.75', 
+                    color: descColor,
+                    transition: 'color 0.6s ease'
                   }}
                 >
-                  {TIMELINE_STEPS[activeIndex].time}
-                </span>
-                <h2 className="display-4 text-uppercase m-0" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>
-                  {TIMELINE_STEPS[activeIndex].label}
-                </h2>
+                  {TIMELINE_STEPS[activeIndex].desc}
+                </p>
               </div>
-              
-              <p 
-                className="chapter-desc"
-                style={{ 
-                  fontSize: '1.2rem', 
-                  lineHeight: '1.8', 
-                  color: 'var(--text-color)',
-                  opacity: 0.95,
-                  transition: 'opacity 0.6s ease'
-                }}
-              >
-                {TIMELINE_STEPS[activeIndex].desc}
-              </p>
             </div>
 
             {/* Right Side: Timeline Steps indicator */}
             <div className="col-lg-4 d-none d-lg-block" style={{ pointerEvents: 'auto' }}>
-              <div className="position-relative ps-5" style={{ borderLeft: '1px solid rgba(255,255,255,0.06)' }}>
-                {/* Animated vertical track progress line */}
-                <div 
-                  className="position-absolute start-0 top-0 w-1" 
-                  style={{ 
-                    height: `${(activeIndex / (TIMELINE_STEPS.length - 1)) * 100}%`,
-                    width: '2px',
-                    backgroundColor: 'var(--accent-color)',
-                    transition: 'height 0.6s ease',
-                    left: '-1px'
-                  }} 
-                />
-                
-                <div className="d-flex flex-column gap-3">
-                  {TIMELINE_STEPS.map((step, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`timeline-item d-flex align-items-center gap-3 clickable ${activeIndex === idx ? 'active' : ''}`}
-                      onClick={() => {
-                        const trigger = ScrollTrigger.getAll().find(st => st.trigger === containerRef.current);
-                        if (trigger) {
-                          const scrollPos = trigger.start + (idx / TIMELINE_STEPS.length) * (trigger.end - trigger.start) + 15;
-                          window.scrollTo({ top: scrollPos, behavior: 'smooth' });
-                        }
-                      }}
-                      style={{ 
-                        opacity: activeIndex === idx ? 1 : 0.25, 
-                        transition: 'opacity 0.6s ease',
-                        transform: activeIndex === idx ? 'translateX(5px)' : 'translateX(0)',
-                        willChange: 'opacity, transform',
-                        pointerEvents: 'auto',
-                        cursor: 'pointer'
-                      }}
-                    >
+              <div 
+                className={`${glassClass} p-4`}
+                style={{ border: isDarkStep ? '1px solid rgba(199, 154, 59, 0.2)' : '1px solid var(--border-color)', transition: 'all 0.6s ease' }}
+              >
+                <div className="position-relative ps-4" style={{ borderLeft: isDarkStep ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid var(--border-color)' }}>
+                  {/* Animated vertical track progress line */}
+                  <div 
+                    className="position-absolute start-0 top-0 w-1" 
+                    style={{ 
+                      height: `${(activeIndex / (TIMELINE_STEPS.length - 1)) * 100}%`,
+                      width: '2px',
+                      backgroundColor: 'var(--accent-color)',
+                      transition: 'height 0.6s ease',
+                      left: '-1px'
+                    }} 
+                  />
+                  
+                  <div className="d-flex flex-column gap-3">
+                    {TIMELINE_STEPS.map((step, idx) => (
+                      <div 
+                        key={idx} 
+                        className={`timeline-item d-flex align-items-center gap-3 clickable ${activeIndex === idx ? 'active' : ''}`}
+                        onClick={() => {
+                          const trigger = ScrollTrigger.getAll().find(st => st.trigger === containerRef.current);
+                          if (trigger) {
+                            const scrollPos = trigger.start + (idx / TIMELINE_STEPS.length) * (trigger.end - trigger.start) + 15;
+                            window.scrollTo({ top: scrollPos, behavior: 'smooth' });
+                          }
+                        }}
+                        style={{ 
+                          opacity: activeIndex === idx ? 1 : 0.55, 
+                          transition: 'opacity 0.6s ease',
+                          transform: activeIndex === idx ? 'translateX(5px)' : 'translateX(0)',
+                          willChange: 'opacity, transform',
+                          pointerEvents: 'auto',
+                          cursor: 'pointer'
+                        }}
+                      >
                       <span 
                         style={{ 
                           fontFamily: 'var(--font-body)', 
                           fontSize: '0.75rem', 
                           fontWeight: activeIndex === idx ? 500 : 300,
                           letterSpacing: '0.15em',
-                          color: activeIndex === idx ? 'var(--accent-color)' : 'var(--text-color)'
+                          color: activeIndex === idx ? 'var(--accent-color)' : (isDarkStep ? 'rgba(252, 251, 248, 0.6)' : 'var(--text-color)')
                         }}
                       >
                         {step.time}
@@ -170,7 +183,8 @@ export default function Chapter05_DayTimeline() {
                           fontFamily: 'var(--font-display)', 
                           fontSize: '0.95rem',
                           textTransform: 'uppercase',
-                          letterSpacing: '0.05em'
+                          letterSpacing: '0.05em',
+                          color: activeIndex === idx ? 'var(--accent-color)' : (isDarkStep ? '#FCFBF8' : 'var(--text-color)')
                         }}
                       >
                         {step.label}
@@ -181,6 +195,7 @@ export default function Chapter05_DayTimeline() {
 
               </div>
             </div>
+          </div>
 
           </div>
         </div>

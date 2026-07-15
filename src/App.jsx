@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
 import AiChatAgent from './components/AiChatAgent';
+import Navbar from './components/Navbar';
 import Chapter00_Hero from './components/Chapter00_Hero';
 import Chapter01_LeaveCity from './components/Chapter01_LeaveCity';
 import Chapter02_Arrival from './components/Chapter02_Arrival';
@@ -56,6 +57,7 @@ export default function App() {
       {/* Chapters - mounted after loading completes */}
       {isLoaded && (
         <>
+          <Navbar />
           <Chapter00_Hero onBegin={handleBeginEscape} />
           <Chapter01_LeaveCity />
           <Chapter02_Arrival />

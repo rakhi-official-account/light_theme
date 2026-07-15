@@ -26,7 +26,7 @@ export default function LoadingScreen({ onLoaded }) {
         <motion.div
           className="position-fixed top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center"
           style={{
-            backgroundColor: '#0C0F12',
+            backgroundColor: 'var(--bg-color)',
             zIndex: 99999,
           }}
           exit={{ opacity: 0 }}
@@ -68,7 +68,7 @@ export default function LoadingScreen({ onLoaded }) {
                 className="btn-escape clickable"
                 style={{
                   fontSize: '0.75rem',
-                  border: '1px solid rgba(184, 138, 68, 0.4)',
+                  border: '1px solid var(--accent-color)',
                   padding: '1rem 2.5rem'
                 }}
               >
